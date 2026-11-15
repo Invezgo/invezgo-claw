@@ -23,7 +23,8 @@ const compactSchema = (schema, depth = 0) => {
       Object.entries(schema.properties).map(([k, v]) => {
         const r = resolve(v);
         const desc = clip(english(r.description), 120);
-        const type = r.properties || r.type === "array" ? compactSchema(r, depth + 1) : r.enum ? r.enum.join("|") : r.type;
+        let type = r.properties || r.type === "array" ? compactSchema(r, depth + 1) : r.enum ? r.enum.join("|") : r.type;
+        if (r.nullable && typeof type === "string") type += "|null"; // OpenAPI 3.0 nullable
         return [k + (req.has(k) ? "*" : ""), desc ? { type, desc } : type];
       }),
     );
@@ -34,6 +35,7 @@ const compactSchema = (schema, depth = 0) => {
 const endpoints = [];
 for (const [path, ops] of Object.entries(spec.paths)) {
   for (const [method, op] of Object.entries(ops)) {
+    if (op.tags?.includes("WebSocket")) continue; // /ws is not callable over plain HTTP by these tools
     const desc = english(op.description);
     const body = op.requestBody?.content?.["application/json"];
     endpoints.push({

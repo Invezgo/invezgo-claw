@@ -440,7 +440,7 @@ export const ENDPOINTS = [
         "path": "/analysis/order-book/{code}",
         "tag": "Indonesia Stock Data API",
         "summary": "[REALTIME] Stock Order Book",
-        "description": "Get order book data for a stock with the latest date or historical data at specific date/time. Data Retrieval Modes: - Realtime: Without date/time parameters - uses realtime data during trading hours or the latest data - Historical: With date and time parameters - retrieves order book data at specific timestamp Response: - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG) - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n: - bid<n>price: Bid price at level n (Rupiah) - bid<n>lot: Number of lots at level n - bid<n>freq: Number of orders at level n - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n: - offer<n>price: Offer price at level n (Rupiah) - offer<n>lot: Number of lots at level n - offer<n>freq: Number of orders at level n Historical Parameters: - date: Date in YYYY-MM-DD format (optional, minimum 2026-03-25) - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date - Note: date and time MUST be filled together or both empty Update: Real-time (without date/time) or Historical (with date/time)",
+        "description": "Get order book data for a stock with the latest date or historical data at specific date/time. Data Retrieval Modes: - Realtime: Without date/time parameters - uses realtime data during trading hours or the latest data - Historical: With date and time parameters - retrieves order book data at specific timestamp Response: - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG) - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded. null when there is no data - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n: - bid<n>price: Bid price at level n (Rupiah) - bid<n>lot: Number of lots at level n - bid<n>freq: Number of orders at level n - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n: - offer<n>price: Offer price at level n (Rupiah) - offer<n>lot: Number of lots at level n - offer<n>freq: Number of orders at level n Historical Parameters: - date: Date in YYYY-MM-DD format (optional, minimum 2026-03-25) - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date - Note: date and time MUST be filled together or both empty Update: Real-time (without date/time) or Historical (with date/time)",
         "params": [
             {
                 "name": "code",
@@ -525,7 +525,7 @@ export const ENDPOINTS = [
         "path": "/analysis/intraday-data/{code}",
         "tag": "Indonesia Stock Data API",
         "summary": "[REALTIME] Stock Intraday Data",
-        "description": "Get intraday stock data with the latest date or historical data on a specific date. Data Retrieval Modes: - Realtime: Without the date parameter - uses realtime data during trading hours or the latest daily data - Historical: With the date parameter - retrieves daily data on that date Response: - code: Stock code - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Last/closing price (Rupiah) - avg: Average price (Rupiah); equals close for historical data - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Previous trading day's closing price (Rupiah) - bid_price: Best bid price (Rupiah) - bid_lot: Queued volume at the best bid - bid_freq: Number of orders at the best bid - offer_price: Best offer price (Rupiah) - offer_lot: Queued volume at the best offer - offer_freq: Number of orders at the best offer - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah); 0 for historical data - iev: Indicative Equilibrium Volume during pre-opening/pre-closing; 0 for historical data Update: Real-time (without date) or Historical (with date)",
+        "description": "Get intraday stock data with the latest date or historical data on a specific date. Data Retrieval Modes: - Realtime: Without the date parameter - uses realtime data during trading hours or the latest daily data - Historical: With the date parameter - retrieves daily data on that date Response: - code: Stock code - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded, or 16:15 (market close) for daily data. null when there is no data - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Last/closing price (Rupiah) - avg: Average price (Rupiah); equals close for historical data - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Previous trading day's closing price (Rupiah) - bid_price: Best bid price (Rupiah) - bid_lot: Queued volume at the best bid - bid_freq: Number of orders at the best bid - offer_price: Best offer price (Rupiah) - offer_lot: Queued volume at the best offer - offer_freq: Number of orders at the best offer - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah); 0 for historical data - iev: Indicative Equilibrium Volume during pre-opening/pre-closing; 0 for historical data Update: Real-time (without date) or Historical (with date)",
         "params": [
             {
                 "name": "code",
@@ -557,7 +557,7 @@ export const ENDPOINTS = [
         "path": "/analysis/intraday-index/{code}",
         "tag": "Indonesia Stock Data API",
         "summary": "[REALTIME] Index Intraday Data",
-        "description": "Get intraday data for an index with the latest date. Data Retrieval Modes: - Realtime: During trading hours - uses realtime data - Latest: Outside trading hours - uses the latest trading day's daily data Response: - code: Index code - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index last/closing value - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Index closing value on the previous trading day - positive: Number of advancing stocks - negative: Number of declining stocks - neutral: Number of unchanged stocks - suspend: Number of untraded/suspended stocks - market_cap: Market capitalization (Rupiah) - market_value: Market value (Rupiah); outside trading hours equals value Update: Real-time",
+        "description": "Get intraday data for an index with the latest date. Data Retrieval Modes: - Realtime: During trading hours - uses realtime data - Latest: Outside trading hours - uses the latest trading day's daily data Response: - code: Index code - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index last/closing value - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Index closing value on the previous trading day - positive: Number of advancing stocks - negative: Number of declining stocks - neutral: Number of unchanged stocks - suspend: Number of untraded/suspended stocks - market_cap: Market capitalization (Rupiah) - market_value: Market value (Rupiah); outside trading hours equals value Update: Real-time",
         "params": [
             {
                 "name": "code",
@@ -2282,7 +2282,7 @@ export const ENDPOINTS = [
         "path": "/analysis/flow-of-funds/{code}",
         "tag": "Indonesia Stock Data API",
         "summary": "Stock Flow of Funds",
-        "description": "Get a company's income statement flow of funds (Sankey) per period: revenue by product/service, cost of revenue and its breakdown, operating expenses, operating profit, profit before tax, tax, net profit and profit attributable to the parent. The structure and direction of every flow follow the calculation arcs of the issuer's IDX XBRL taxonomy industry template. Revenue detail comes from the revenue-by-type note and cost detail from the cost of goods sold note. Each period is cumulative from the start of the fiscal year (year to date), as officially filed with IDX and the same as financial-statement: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. type=Q lists the quarterly reports (Q1-Q3) without the annual report. Response: - columns: Periods from the latest (label, year, period) - role: IDX taxonomy income statement role used, e.g. \"1321000\" - sector: Industry template (general, property, infrastructure, financesharia, securities, insurance, financing) - currency: Currency of the values (IDR) - periods: Flow of funds per period, same order as `columns`, each item contains: - label, year, period: Report period, e.g. \"Q2 2026\" (6 months) or \"FY 2025\" - basis: quarter (Q1, 3 months), ytd (Q2/Q3, cumulative from the start of the fiscal year), annual (FY) - nodes: Nodes (id, taxonomy concept, label_id, label_en, kind: revenue|cost|income|profit|loss|offset, value) - links: Flows between nodes (source, target, val…",
+        "description": "Get a company's income statement flow of funds (Sankey) per period: revenue by product/service, cost of revenue and its breakdown, operating expenses, operating profit, profit before tax, tax, net profit and profit attributable to the parent. Report periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX and the same as financial-statement: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Response: - columns: List of report periods from the latest, up to `limit` periods, each item contains: - label: Period label, e.g. \"Q2 2026\" or \"FY 2025\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - role: IDX taxonomy income statement role used, e.g. \"1311000\" - sector: Industry template (general, property, infrastructure, financesharia, securities, insurance, financing) - currency: Currency of the values (IDR) - periods: Flow of funds per period, same order as `columns`, each item contains: - label: Period label, e.g. \"Q2 2026\" or \"FY 2025\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - basis: Period basis: quarter (Q1, 3 months), ytd (cumulative from the start of the fiscal year, e.g. Q2 = 6 months), annual (FY) - nodes: Sankey diagram nodes, each item contains: - id: Node ID - concept: IDX taxonomy concept; null if the node is not a taxonomy concept - label_id: Node name in Indonesian - label_en: Node name in English - kind: Node type (revenu…",
         "params": [
             {
                 "name": "code",
@@ -2363,13 +2363,13 @@ export const ENDPOINTS = [
         "path": "/batch/order-book/{code}",
         "tag": "Batch",
         "summary": "[REALTIME] Batch Stock Order Book",
-        "description": "Get order book data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan). Data Retrieval Modes: - Realtime: Without date/time parameters - uses realtime data; falls back to the latest data when it is not available yet - Historical: With date and time parameters - retrieves order book data at that exact minute (WIB); bid and offer are empty when there is none Response (array, one item per code): - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG) - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n: - bid<n>price: Bid price at level n (Rupiah) - bid<n>lot: Number of lots at level n - bid<n>freq: Number of orders at level n - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n: - offer<n>price: Offer price at level n (Rupiah) - offer<n>lot: Number of lots at level n - offer<n>freq: Number of orders at level n Historical Parameters: - date: Date in YYYY-MM-DD format (optional, data available from 2026-03-25) - time: WIB time in HH:MM format with minute precision (optional) - Note: fill date and time together for historical data; when only one is filled, the latest data is used Access & Limits: - API Key only, on the MAX or ELITE plans - Codes per request: up to 10 on the MAX plan, 25 on the ELITE plan Update: Real-time (without date/time) or Historical (with date/time)",
+        "description": "Get order book data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan). Data Retrieval Modes: - Realtime: Without date/time parameters - uses realtime data; falls back to the latest data when it is not available yet - Historical: With date and time parameters - retrieves order book data at that exact minute (WIB); bid and offer are empty when there is none Response (array, one item per code): - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG) - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded. null when there is no data - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n: - bid<n>price: Bid price at level n (Rupiah) - bid<n>lot: Number of lots at level n - bid<n>freq: Number of orders at level n - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n: - offer<n>price: Offer price at level n (Rupiah) - offer<n>lot: Number of lots at level n - offer<n>freq: Number of orders at level n Historical Parameters: - date: Date in YYYY-MM-DD format (optional, data available from 2026-03-25) - time: WIB time in HH:MM format with minute precision (optional) - Note: fill date and time together for historical data; when only one is filled, the latest data is used Access & Limits: - API Key only, on the MAX or ELITE plans - Codes per request: up to …",
         "params": [
             {
                 "name": "code",
                 "in": "path",
                 "required": true,
-                "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request."
+                "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request."
             },
             {
                 "name": "market",
@@ -2401,13 +2401,13 @@ export const ENDPOINTS = [
         "path": "/batch/intraday-data/{code}",
         "tag": "Batch",
         "summary": "[REALTIME] Batch Stock Intraday Data",
-        "description": "Get compact intraday price data for multiple stocks at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan). Data Retrieval Modes: - Realtime: Without the date parameter - uses realtime data (fields that are not available are omitted); falls back to the latest daily data when it is not available yet - Historical: With the date parameter - retrieves daily data on that date - Note: in daily data, avg, prev, bid_*, offer_*, iep and iev are null Response (array, one item per code): - code: Stock code (with the market suffix when market is not RG) - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Last/closing price (Rupiah) - avg: Average price (Rupiah) - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Previous trading day's closing price (Rupiah) - bid_price: Best bid price (Rupiah) - bid_lot: Queued volume at the best bid - bid_freq: Number of orders at the best bid - offer_price: Best offer price (Rupiah) - offer_lot: Queued volume at the best offer - offer_freq: Number of orders at the best offer - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah) - iev: Indicative Equilibrium Volume during pre-opening/pre-closing Access & Limits: - API Key only, on the MAX or ELITE plans - Codes per request: up to 10 on the MAX plan, 25 on the ELITE plan Notes: - A code without data contains only code and close (null) Update: Real-time (…",
+        "description": "Get compact intraday price data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan). Data Retrieval Modes: - Realtime: Without the date parameter - uses realtime data (fields that are not available are omitted); falls back to the latest daily data when it is not available yet - Historical: With the date parameter - retrieves daily data on that date - Note: in daily data, avg, prev, bid_*, offer_*, iep and iev are null Response (array, one item per code): - code: Stock code (with the market suffix when market is not RG) - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Last/closing price (Rupiah) - avg: Average price (Rupiah) - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Previous trading day's closing price (Rupiah) - bid_price: Best bid price (Rupiah) - bid_lot: Queued volume at the best bid - bid_freq: Number of orders at the best bid - offer_price: Best offer price (Rupiah) - offer_lot: Queued volume at the best offer - offer_freq: Number of orders at the best offer - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah) - iev: Indicative Equilibrium Volume during pre-opening/pre-closing Access & Limits: - API Key only, on the MAX or ELITE plans…",
         "params": [
             {
                 "name": "code",
                 "in": "path",
                 "required": true,
-                "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request."
+                "description": "Daftar kode saham yang dipisahkan `|` atau koma, mis. `BBCA|GOTO|TLKM`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request."
             },
             {
                 "name": "market",
@@ -2433,13 +2433,13 @@ export const ENDPOINTS = [
         "path": "/batch/intraday-index/{code}",
         "tag": "Batch",
         "summary": "[REALTIME] Batch Index Intraday Data",
-        "description": "Get compact intraday data for multiple indexes at once in a single request (up to 10 codes on the MAX plan, 25 on the ELITE plan). Data Retrieval Modes: - Realtime: When realtime data is available - uses realtime data (fields that are not available are omitted) - Latest: When realtime data is not available yet - uses the latest trading day's daily data; prev is null, positive/negative/neutral/suspend are 0 and market_value equals value Response (array, one item per code): - code: Index code - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index last/closing value - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Index closing value on the previous trading day - positive: Number of advancing stocks - negative: Number of declining stocks - neutral: Number of unchanged stocks - suspend: Number of untraded/suspended stocks - market_cap: Market capitalization (Rupiah) - market_value: Market value (Rupiah) Access & Limits: - API Key only, on the MAX or ELITE plans - Codes per request: up to 10 on the MAX plan, 25 on the ELITE plan Notes: - A code without data contains only code and close (null) Update: Real-time",
+        "description": "Get compact intraday data for multiple indexes at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan). Data Retrieval Modes: - Realtime: When realtime data is available - uses realtime data (fields that are not available are omitted) - Latest: When realtime data is not available yet - uses the latest trading day's daily data; prev is null, positive/negative/neutral/suspend are 0 and market_value equals value Response (array, one item per code): - code: Index code - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index last/closing value - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Index closing value on the previous trading day - positive: Number of advancing stocks - negative: Number of declining stocks - neutral: Number of unchanged stocks - suspend: Number of untraded/suspended stocks - market_cap: Market capitalization (Rupiah) - market_value: Market value (Rupiah) Access & Limits: - API Key only, on the MAX or ELITE plans - Codes per request: up to 20 on the MAX plan, 50 on the ELITE plan Notes: - A code without data contains only code, date (null) and close (null) Update: Real-time",
         "params": [
             {
                 "name": "code",
                 "in": "path",
                 "required": true,
-                "description": "Daftar kode indeks yang dipisahkan `|` atau koma, mis. `COMPOSITE|LQ45|IDX30`. Maksimal 10 kode (paket MAX) atau 25 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`."
+                "description": "Daftar kode indeks yang dipisahkan `|` atau koma, mis. `COMPOSITE|LQ45|IDX30`. Maksimal 20 kode (paket MAX) atau 50 kode (paket ELITE) per request. Daftar indeks tersedia di `/analysis/list/index`."
             }
         ]
     },
@@ -2510,12 +2510,11 @@ export const ENDPOINTS = [
         "body": {
             "formula*": {
                 "type": "string",
-                "desc": "Formula untuk screening saham"
+                "desc": "Formula untuk screening saham - Mengacu pada [Variabel Formula](https://docs.invezgo.com/features/formula-variables/)"
             },
             "category": {
                 "type": [
-                    "array",
-                    "null"
+                    "COMPOSITE|SYARIAH|IDXENERGY|IDXBASIC|IDXINDUST|IDXNONCYC|IDXCYCLIC|IDXHEALTH|IDXFINANCE|IDXPROPERT|IDXTECHNO|IDXINFRA|IDXTRANS"
                 ],
                 "desc": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])"
             }
@@ -2544,19 +2543,14 @@ export const ENDPOINTS = [
         "params": [],
         "body": {
             "name*": "string",
-            "description": [
-                "string",
-                "null"
-            ],
+            "description": "string",
             "scope": [
-                "array",
-                "null"
+                "string"
             ],
             "formula*": "string",
             "category": {
                 "type": [
-                    "array",
-                    "null"
+                    "COMPOSITE|SYARIAH|IDXENERGY|IDXBASIC|IDXINDUST|IDXNONCYC|IDXCYCLIC|IDXHEALTH|IDXFINANCE|IDXPROPERT|IDXTECHNO|IDXINFRA|IDXTRANS"
                 ],
                 "desc": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])"
             }
@@ -2589,19 +2583,14 @@ export const ENDPOINTS = [
         ],
         "body": {
             "name*": "string",
-            "description": [
-                "string",
-                "null"
-            ],
+            "description": "string",
             "scope": [
-                "array",
-                "null"
+                "string"
             ],
             "formula*": "string",
             "category": {
                 "type": [
-                    "array",
-                    "null"
+                    "COMPOSITE|SYARIAH|IDXENERGY|IDXBASIC|IDXINDUST|IDXNONCYC|IDXCYCLIC|IDXHEALTH|IDXFINANCE|IDXPROPERT|IDXTECHNO|IDXINFRA|IDXTRANS"
                 ],
                 "desc": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])"
             }
@@ -2700,10 +2689,7 @@ export const ENDPOINTS = [
             "group*": "string",
             "code*": "string",
             "price*": "number",
-            "note": [
-                "string",
-                "null"
-            ],
+            "note": "string",
             "scope*": [
                 "string"
             ]
@@ -2835,10 +2821,7 @@ export const ENDPOINTS = [
             }
         ],
         "body": {
-            "note": [
-                "string",
-                "null"
-            ]
+            "note": "string"
         },
         "bodyExample": {
             "note": "Target 10.500"
@@ -2858,17 +2841,10 @@ export const ENDPOINTS = [
             "lot*": "number",
             "fee*": "number",
             "price*": "number",
-            "status": [
-                "string",
-                "null"
-            ],
             "scope*": [
                 "string"
             ],
-            "note": [
-                "string",
-                "null"
-            ]
+            "note*": "string|null"
         },
         "bodyExample": {
             "code": "BBCA",
@@ -2968,30 +2944,29 @@ export const ENDPOINTS = [
         "path": "/alerts",
         "tag": "Live Alert",
         "summary": "Create Alert",
-        "description": "Create an alert to get notified when stocks meet a given formula. Response: - message: Success message in the requested language (Accept-Language), e.g. \"New Live Alert {name} added successfully\" Notes: - A Telegram account must be connected - Active alert limit per plan: TRIAL 2, BASIC 7, PRO 15, ULTRA 30; ADVANCE and higher plans are unlimited - The formula is tested first; if it is invalid, the alert is not created and the 400 response contains the formula error details - The alert stays active until your subscription expires - scope defaults to [\"public\"] when omitted; an omitted category means all stocks",
+        "description": "Create an alert to get notified when stocks meet a given formula. Response: - message: Success message in the requested language (Accept-Language), e.g. \"New Live Alert {name} added successfully\" Notes: - channel selects where notifications go: TELEGRAM (default), WEBHOOK, or MCP - TELEGRAM: a Telegram account must be connected - WEBHOOK: an active webhook and a PRIME, MAX, or ELITE plan - MCP: a PRIME, MAX, or ELITE plan; events go to AI agents subscribed through MCP Events - Active alert limit per plan: TRIAL 2, BASIC 7, PRO 15, ULTRA 30; ADVANCE and higher plans are unlimited - The formula is tested first; if it is invalid, the alert is not created and the 400 response contains the formula error details - The alert stays active until your subscription expires - scope defaults to [\"public\"] when omitted; an omitted category means all stocks",
         "params": [],
         "body": {
             "name*": "string",
-            "description": [
-                "string",
-                "null"
-            ],
+            "description": "string",
             "category": {
                 "type": [
-                    "array",
-                    "null"
+                    "COMPOSITE|SYARIAH|IDXENERGY|IDXBASIC|IDXINDUST|IDXNONCYC|IDXCYCLIC|IDXHEALTH|IDXFINANCE|IDXPROPERT|IDXTECHNO|IDXINFRA|IDXTRANS"
                 ],
                 "desc": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])"
             },
-            "every*": "string",
-            "send*": "string",
+            "every*": "FOURTY_FIVE_SECONDS|ONE_MINUTE|FIVE_MINUTES|TEN_MINUTES|THIRTY_MINUTES|ONE_HOUR|END_SESSION|END_OF_DAY",
+            "send*": "IN_OUT|IN|OUT",
             "scope": [
-                "array",
-                "null"
+                "string"
             ],
             "formula*": {
                 "type": "string",
-                "desc": "Formula alert (sama dengan batas formula screener)"
+                "desc": "Formula alert, maksimal 2048 karakter (sama dengan formula screener)"
+            },
+            "channel": {
+                "type": "TELEGRAM|WEBHOOK|MCP",
+                "desc": "Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI…"
             }
         },
         "bodyExample": {
@@ -3027,8 +3002,7 @@ export const ENDPOINTS = [
             "formula*": "string",
             "category": {
                 "type": [
-                    "array",
-                    "null"
+                    "COMPOSITE|SYARIAH|IDXENERGY|IDXBASIC|IDXINDUST|IDXNONCYC|IDXCYCLIC|IDXHEALTH|IDXFINANCE|IDXPROPERT|IDXTECHNO|IDXINFRA|IDXTRANS"
                 ],
                 "desc": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])"
             }
@@ -3045,7 +3019,7 @@ export const ENDPOINTS = [
         "path": "/alerts/{id}",
         "tag": "Live Alert",
         "summary": "Update Alert",
-        "description": "Update a created alert. Response: - message: Success message in the requested language (Accept-Language), e.g. \"Live Alert {name} updated successfully\" Notes: - The formula is tested first; if it is invalid, the alert is not changed and the 400 response contains the formula error details - Requires an active subscription and a connected Telegram account; the alert's active period is extended to the subscription expiry - An alert that does not exist, is not yours, or is disabled returns 404 - scope defaults to [\"public\"] when omitted; an omitted description or category is cleared",
+        "description": "Update a created alert. Response: - message: Success message in the requested language (Accept-Language), e.g. \"Live Alert {name} updated successfully\" Notes: - The formula is tested first; if it is invalid, the alert is not changed and the 400 response contains the formula error details - Requires an active subscription; the alert's active period is extended to the subscription expiry - An omitted channel keeps the alert's channel; the channel destination must be ready as when creating an alert (Telegram connected, or an active webhook and a PRIME, MAX, or ELITE plan for WEBHOOK/MCP) - An alert that does not exist, is not yours, or is disabled returns 404 - scope defaults to [\"public\"] when omitted; an omitted description or category is cleared",
         "params": [
             {
                 "name": "id",
@@ -3056,27 +3030,26 @@ export const ENDPOINTS = [
         ],
         "body": {
             "name*": "string",
-            "description": [
-                "string",
-                "null"
-            ],
+            "description": "string",
             "category": {
                 "type": [
-                    "array",
-                    "null"
+                    "COMPOSITE|SYARIAH|IDXENERGY|IDXBASIC|IDXINDUST|IDXNONCYC|IDXCYCLIC|IDXHEALTH|IDXFINANCE|IDXPROPERT|IDXTECHNO|IDXINFRA|IDXTRANS"
                 ],
                 "desc": "Kategori indeks saham yang ingin disaring (opsional, bisa multi seperti [\"SYARIAH\", \"IDXENERGY\"])"
             },
-            "every*": "string",
-            "send*": "string",
+            "every*": "FOURTY_FIVE_SECONDS|ONE_MINUTE|FIVE_MINUTES|TEN_MINUTES|THIRTY_MINUTES|ONE_HOUR|END_SESSION|END_OF_DAY",
+            "send*": "IN_OUT|IN|OUT",
             "formula*": {
                 "type": "string",
-                "desc": "Formula alert (sama dengan batas formula screener)"
+                "desc": "Formula alert, maksimal 2048 karakter (sama dengan formula screener)"
             },
             "scope": [
-                "array",
-                "null"
-            ]
+                "string"
+            ],
+            "channel": {
+                "type": "TELEGRAM|WEBHOOK|MCP",
+                "desc": "Tujuan pengiriman alert. TELEGRAM (default), WEBHOOK (webhook akun, domain `alert`), atau MCP (MCP Events untuk agen AI…"
+            }
         },
         "bodyExample": {
             "name": "BBCA tembus 10.000",
@@ -3433,10 +3406,7 @@ export const ENDPOINTS = [
             }
         ],
         "body": {
-            "note": [
-                "string",
-                "null"
-            ]
+            "note": "string"
         },
         "bodyExample": {
             "note": "Take profit sesuai rencana"

@@ -5,7 +5,7 @@ Give your OpenClaw agent the [Invezgo API](https://invezgo.com): Indonesia Stock
 ## Install
 
 ```bash
-openclaw plugins install @invezgo/data-saham-indonesia
+openclaw plugins install clawhub:@invezgo/data-saham-indonesia
 ```
 
 ## Configure
