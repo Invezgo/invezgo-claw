@@ -22,7 +22,7 @@ or export `INVEZGO_API_KEY` in the Gateway environment.
 
 | Tool | What it does |
 | --- | --- |
-| `invezgo_endpoints` | Search the catalog of all 109 Invezgo endpoints; pass `path` for full parameter and body details. |
+| `invezgo_endpoints` | Search the catalog of all 112 Invezgo endpoints; pass `path` for full parameter and body details. |
 | `invezgo_get` | Call any read-only endpoint, e.g. `path: "/analysis/summary/stock/BBCA"`, `query: { from, to, investor: "all", market: "RG" }`. |
 | `invezgo_write` | *Optional — allowlist it to enable.* POST/PUT/PATCH/DELETE: run the screener, manage watchlists, journals, trades, alerts and screener presets. |
 
