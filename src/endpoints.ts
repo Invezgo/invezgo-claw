@@ -30,7 +30,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/uma",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock UMA List",
-  "description": "Get the list of UMA (Unusual Market Activity) stock announcements from the Indonesia Stock Exchange (IDX). Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: UMA list (newest first), each item contains: - code: Stock code - date: UMA announcement date (WIB (UTC+7) DateTime, e.g. 2026-10-16T00:00:00Z = 16 Oct 2026 00:00 WIB; the Z suffix does not mean UTC, do not convert the time zone) Update: Every time there is a UMA announcement from the Indonesia Stock Exchange",
+  "description": "Get the list of UMA (Unusual Market Activity) stock announcements from the Indonesia Stock Exchange (IDX). Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: UMA list (newest first), each item contains: - code: Stock code - date: UMA announcement date (WIB (UTC+7) DateTime, e.g. 2026-10-16T00:00:00Z = 16 Oct 2026 00:00 WIB; the Z suffix does not mean UTC, do not convert the time zone) Update: Every time there is a UMA announcement from the Indonesia Stock Exchange Limited to data for the last 2 years",
   "params": [
    {
     "name": "page",
@@ -57,7 +57,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/suspend",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Suspend List",
-  "description": "Get the list of stock trading suspensions from the Indonesia Stock Exchange (IDX). Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: Suspension list (newest first), each item contains: - code: Stock code - start_date: Suspension start date (WIB (UTC+7) DateTime, e.g. 2026-10-16T00:00:00Z = 16 Oct 2026 00:00 WIB; the Z suffix does not mean UTC, do not convert the time zone) - end_date: Date the suspension was lifted (same format as start_date), null while the suspension is still in effect - active: true while the suspension is still in effect (end_date is null) Update: Every time there is a suspension or suspension-lift announcement from the Indonesia Stock Exchange",
+  "description": "Get the list of stock trading suspensions from the Indonesia Stock Exchange (IDX). Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: Suspension list (newest first), each item contains: - code: Stock code - start_date: Suspension start date (WIB (UTC+7) DateTime, e.g. 2026-10-16T00:00:00Z = 16 Oct 2026 00:00 WIB; the Z suffix does not mean UTC, do not convert the time zone) - end_date: Date the suspension was lifted (same format as start_date), null while the suspension is still in effect - active: true while the suspension is still in effect (end_date is null) Update: Every time there is a suspension or suspension-lift announcement from the Indonesia Stock Exchange Limited to data for the last 2 years (suspensions still active or ended within the last 2 years are included)",
   "params": [
    {
     "name": "page",
@@ -300,8 +300,8 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/running-trade/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Running Trade",
-  "description": "Get realtime/historical running trade transaction data for a specific stock code. Response: - totalPage: Total pages; null for today during trading hours (realtime data is fetched page by page) - page: Current page - nextPage: Next page number; null when there is no next page - data: List of trades, each item contains: - order_id: Exchange trade number, a number that can exceed 2^53 - buy_order_id: Buy-side order number - sell_order_id: Sell-side order number - board: Market type (RG, NG, TN); defaults to RG - time: Trade time (HH:mm:ss WIB) - price: Trade price (Rupiah) - volume: Trade volume (shares) - buyer: Buyer broker code (2 characters) - seller: Seller broker code (2 characters) - buyer_dom: Buyer investor type (D = domestic, F = foreign) - seller_dom: Seller investor type (D = domestic, F = foreign) - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN) - avg_price: Average price (Rupiah); equals price when unavailable",
+  "summary": "Stock Running Trade",
+  "description": "Get realtime/historical running trade transaction data for a specific stock code. Response: - totalPage: Total pages; null for today during trading hours (realtime data is fetched page by page) - page: Current page - nextPage: Next page number; null when there is no next page - data: List of trades, each item contains: - order_id: Exchange trade number, a number that can exceed 2^53 - buy_order_id: Buy-side order number - sell_order_id: Sell-side order number - board: Market type (RG, NG, TN); defaults to RG - time: Trade time (HH:mm:ss WIB) - price: Trade price (Rupiah) - volume: Trade volume (shares) - buyer: Buyer broker code (2 characters) - seller: Seller broker code (2 characters) - buyer_dom: Buyer investor type (D = domestic, F = foreign) - seller_dom: Seller investor type (D = domestic, F = foreign) - type: Action type based on the aggressor order (BUY, SELL, or UNKNOWN) - avg_price: Average price (Rupiah); equals price when unavailable Today's complete running trade data is available from 18:00 WIB Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -313,7 +313,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    },
    {
     "name": "page",
@@ -413,7 +413,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/intraday/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock/Index Intraday Chart",
+  "summary": "Stock/Index Intraday Chart",
   "description": "Get intraday chart data for a stock with the latest date. Response: - date: Per-minute candle time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone) - open: Opening price of that minute (Rupiah) - high: Highest price of that minute (Rupiah) - low: Lowest price of that minute (Rupiah) - close: Closing price of that minute (Rupiah) - volume: Trading volume of that minute (shares) - freq: Trade frequency of that minute (count); absent in overnight data 23:00-04:00 WIB - value: Trading value of that minute (Rupiah); absent in overnight data 23:00-04:00 WIB Update: Real-time",
   "params": [
    {
@@ -439,7 +439,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/order-book/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Order Book",
+  "summary": "Stock Order Book",
   "description": "Get order book data for a stock with the latest date or historical data at specific date/time. Data Retrieval Modes: - Realtime: Without date/time parameters - uses realtime data during trading hours or the latest data - Historical: With date and time parameters - retrieves order book data at specific timestamp Response: - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG) - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded. null when there is no data - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n: - bid<n>price: Bid price at level n (Rupiah) - bid<n>lot: Number of lots at level n - bid<n>freq: Number of orders at level n - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n: - offer<n>price: Offer price at level n (Rupiah) - offer<n>lot: Number of lots at level n - offer<n>freq: Number of orders at level n Historical Parameters: - date: Date in YYYY-MM-DD format (optional, minimum 2026-03-25) - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date - Note: date and time MUST be filled together or both empty Update: Real-time (without date/time) or Historical (with date/time)",
   "params": [
    {
@@ -477,7 +477,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/queue/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Order Queue (Tracking)",
+  "summary": "Stock Order Queue (Tracking)",
   "description": "Get order queue (order tracking) for a stock at a specific price, side, page, and limit. Response: - time: Order entry time (HH:mm:ss WIB) - order_id: Order ID (string) - order_volume: Original order volume (shares) - open_volume: Volume still queued/unfilled (shares) - done_volume: Filled volume, order_volume minus open_volume (shares) - order_value: Order value, price x order_volume (Rupiah) - open_value: Queued value, price x open_volume (Rupiah) - done_value: Filled value, price x done_volume (Rupiah)",
   "params": [
    {
@@ -524,7 +524,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/intraday-data/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Intraday Data",
+  "summary": "Stock Intraday Data",
   "description": "Get intraday stock data with the latest date or historical data on a specific date. Data Retrieval Modes: - Realtime: Without the date parameter - uses realtime data during trading hours or the latest daily data - Historical: With the date parameter - retrieves daily data on that date Response: - code: Stock code - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded, or 16:15 (market close) for daily data. null when there is no data - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Last/closing price (Rupiah) - avg: Average price (Rupiah); equals close for historical data - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Previous trading day's closing price (Rupiah) - bid_price: Best bid price (Rupiah) - bid_lot: Queued volume at the best bid - bid_freq: Number of orders at the best bid - offer_price: Best offer price (Rupiah) - offer_lot: Queued volume at the best offer - offer_freq: Number of orders at the best offer - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah); 0 for historical data - iev: Indicative Equilibrium Volume during pre-opening/pre-closing; 0 for historical data Update: Real-time (without date) or Historical (with date)",
   "params": [
    {
@@ -556,7 +556,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/intraday-index/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Index Intraday Data",
+  "summary": "Index Intraday Data",
   "description": "Get intraday data for an index with the latest date. Data Retrieval Modes: - Realtime: During trading hours - uses realtime data - Latest: Outside trading hours - uses the latest trading day's daily data Response: - code: Index code - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index last/closing value - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Index closing value on the previous trading day - positive: Number of advancing stocks - negative: Number of declining stocks - neutral: Number of unchanged stocks - suspend: Number of untraded/suspended stocks - market_cap: Market capitalization (Rupiah) - market_value: Market value (Rupiah); outside trading hours equals value Update: Real-time",
   "params": [
    {
@@ -571,7 +571,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/chart/stock/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Chart",
+  "summary": "Stock Chart",
   "description": "Get complete stock price chart data with OHLCV data for a specific period. Response: - date: Trading date (WIB (UTC+7) DateTime, e.g. 2026-10-16T00:00:00.000Z = 16 Oct 2026 00:00 WIB; the Z suffix does not mean UTC, do not convert the time zone) - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Closing price (Rupiah); today's candle uses the realtime price during trading hours - volume: Trading volume (shares) Update: Realtime Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
@@ -598,7 +598,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/chart/index/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Index Chart",
+  "summary": "Index Chart",
   "description": "Get complete index price chart data with OHLCV data for a specific period. Response: - date: Trading date (WIB (UTC+7) DateTime, e.g. 2026-10-16T00:00:00.000Z = 16 Oct 2026 00:00 WIB; the Z suffix does not mean UTC, do not convert the time zone) - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index closing value; today's candle uses the realtime value during trading hours - volume: Trading volume (shares) Update: Realtime Limited to data for the last 2 years Initial Data: 2021-01-01 [ENTERPRISE]",
   "params": [
    {
@@ -625,14 +625,14 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/chart/multi-time/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock/Index Multi Timeframe Chart",
-  "description": "Get multi-timeframe chart data for stocks or indexes. Response: - date: Candle start time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone) - open: Candle opening price/value - high: Candle highest price/value - low: Candle lowest price/value - close: Candle closing price/value - volume: Candle trading volume (shares) Supports: - Stocks (e.g., BBCA, BBRI, TLKM) - Indexes (e.g., COMPOSITE, LQ45, IDX30) Available Timeframes & Limitations: - 1: 1 minute (Limitation: Last 3 Months) - 5: 5 minutes (Limitation: Last 6 Months) - 15: 15 minutes (Limitation: Last 1 Year) - 30: 30 minutes (Limitation: Last 2 Years) - 60: 1 hour (Limitation: Last 2 Years) - D: Daily (Limitation: Last 2 Years) - W: Weekly (Limitation: Last 2 Years) - M: Monthly (Limitation: Last 2 Years) Update: Realtime Notes: - timeframe defaults to D when omitted and must be uppercase - The from-to range is also limited by the timeframe limitation - Use uppercase codes - When no data is available, the response is an empty array",
+  "summary": "Stock Multi Timeframe Chart",
+  "description": "Get multi-timeframe chart data for stocks. Response: - date: Candle start time (WIB (UTC+7) DateTime, e.g. 2026-10-16T09:01:00.000Z = 16 Oct 2026 09:01 WIB; the Z suffix does not mean UTC, do not convert the time zone) - open: Candle opening price/value - high: Candle highest price/value - low: Candle lowest price/value - close: Candle closing price/value - volume: Candle trading volume (shares) Supports: - Stocks (e.g., BBCA, BBRI, TLKM) Available Timeframes & Limitations: - 1: 1 minute (Limitation: Last 3 Months) - 5: 5 minutes (Limitation: Last 6 Months) - 15: 15 minutes (Limitation: Last 1 Year) - 30: 30 minutes (Limitation: Last 2 Years) - 60: 1 hour (Limitation: Last 2 Years) - D: Daily (Limitation: Last 2 Years) - W: Weekly (Limitation: Last 2 Years) - M: Monthly (Limitation: Last 2 Years) Update: Realtime Notes: - timeframe defaults to D when omitted and must be uppercase - The from-to range is also limited by the timeframe limitation - Use uppercase codes - When no data is available, the response is an empty array",
   "params": [
    {
     "name": "code",
     "in": "path",
     "required": true,
-    "description": "Kode saham (mis. `BBCA`) atau kode indeks (mis. `COMPOSITE`). Daftar kode tersedia di `/analysis/list/stock` dan `/analysis/list/index`."
+    "description": "Kode saham (mis. `BBCA`). Daftar kode tersedia di `/analysis/list/stock`."
    },
    {
     "name": "from",
@@ -650,7 +650,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "timeframe",
     "in": "query",
     "required": false,
-    "description": "Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 3 bulan, `5` = 6 bulan, `15` = 12 bulan, lainnya 24 bulan. Opsional, defa…",
+    "description": "Timeframe candle: `1`, `5`, `15`, `30`, `60` = menit; `D` = harian, `W` = mingguan, `M` = bulanan. Batas data historis: `1` = 1 bulan, `5` = 2 bulan, `15` = 4 bulan, `30` = 6 bulan, `60` = 12 bulan, …",
     "enum": [
      "1",
      "5",
@@ -668,8 +668,8 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/large-orders/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Large Orders",
-  "description": "Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from `action` BUY/SELL), regular board (RG) only. Response: - count: Number of all aggressor orders on that day (before truncation) - orders: Up to the 300 orders with the largest value, in ascending time order, each item contains: - time: Time of the order's first trade (HH:MM:SS, WIB) - time_last: Time of the order's last trade (HH:MM:SS, WIB) - side: Aggressor side, `BUY` (HAKA) or `SELL` (HAKI) - lot: Total lots of the order - value: Total order value (Rupiah) - price: Volume-weighted average price of the order (Rupiah, rounded) - trades: Number of trades that make up the order - broker: Aggressor broker code (available only after EOD; may be empty before then) - foreign: `true` if the aggressor is a foreign investor Update: Real-time Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
+  "summary": "Stock Large Orders",
+  "description": "Get large aggressive orders for one trading day: trades are grouped by the aggressor's order number (the party that triggered the trade; the side comes from `action` BUY/SELL), regular board (RG) only. Response: - count: Number of all aggressor orders on that day (before truncation) - orders: Up to the 300 orders with the largest value, in ascending time order, each item contains: - time: Time of the order's first trade (HH:MM:SS, WIB) - time_last: Time of the order's last trade (HH:MM:SS, WIB) - side: Aggressor side, `BUY` (HAKA) or `SELL` (HAKI) - lot: Total lots of the order - value: Total order value (Rupiah) - price: Volume-weighted average price of the order (Rupiah, rounded) - trades: Number of trades that make up the order - broker: Aggressor broker code (available only after EOD; may be empty before then) - foreign: `true` if the aggressor is a foreign investor Update: Real-time Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -681,7 +681,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    }
   ]
  },
@@ -690,7 +690,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/candle-brokers/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Candle Brokers",
-  "description": "Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side. The window is minute-aligned: `timefrom` at second :00, `timeto` at second :59 (inclusive), at most 1 hour. Format `HH:MM:SS` or `HH:MM`; anything else is rejected with 422. Response: - aggr_buy_lot: Total aggressive buy (HAKA) lots in the window - aggr_sell_lot: Total aggressive sell (HAKI) lots in the window - foreign_buy_lot: Total lots bought by foreign investors - foreign_sell_lot: Total lots sold by foreign investors - aggr_buy: Top 10 aggressive buying brokers, each item contains `broker`, `lot`, `foreign` - aggr_sell: Top 10 aggressive selling brokers, each item contains `broker`, `lot`, `foreign` - pass_buy: Top 10 passive buying brokers (counterparties of aggressive sells), each item contains `broker`, `lot`, `foreign` - pass_sell: Top 10 passive selling brokers (counterparties of aggressive buys), each item contains `broker`, `lot`, `foreign` - net: Top 10 brokers by absolute buy-minus-sell, each item contains `broker`, `buy`, `sell`, `net` (buy minus sell, lots), `foreign` Update: Real-time Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
+  "description": "Get the brokers behind the trades of one time window (e.g. one candle) on a trading day: aggressor and passive sides, net per broker, and foreign lot totals. Regular board (RG) only, with a known trade side. The window is minute-aligned: `timefrom` at second :00, `timeto` at second :59 (inclusive), at most 1 hour. Format `HH:MM:SS` or `HH:MM`; anything else is rejected with 422. Response: - aggr_buy_lot: Total aggressive buy (HAKA) lots in the window - aggr_sell_lot: Total aggressive sell (HAKI) lots in the window - foreign_buy_lot: Total lots bought by foreign investors - foreign_sell_lot: Total lots sold by foreign investors - aggr_buy: Top 10 aggressive buying brokers, each item contains `broker`, `lot`, `foreign` - aggr_sell: Top 10 aggressive selling brokers, each item contains `broker`, `lot`, `foreign` - pass_buy: Top 10 passive buying brokers (counterparties of aggressive sells), each item contains `broker`, `lot`, `foreign` - pass_sell: Top 10 passive selling brokers (counterparties of aggressive buys), each item contains `broker`, `lot`, `foreign` - net: Top 10 brokers by absolute buy-minus-sell, each item contains `broker`, `buy`, `sell`, `net` (buy minus sell, lots), `foreign` Update: Real-time Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -702,7 +702,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    },
    {
     "name": "timefrom",
@@ -722,8 +722,8 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/footprint/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Footprint",
-  "description": "Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from `action`), regular board (RG) only. Response: - minutes: Minutes that have trades, in ascending order, each item contains: - time: Trade minute (HH:MM, WIB) - rows: Prices within that minute, in ascending price order, each item contains: - price: Price (Rupiah) - buy_lot: Total aggressor-buy lots - sell_lot: Total aggressor-sell lots - buy_value: Total aggressor-buy value (Rupiah) - sell_value: Total aggressor-sell value (Rupiah) A day with no trade data at all returns 503; `{\"minutes\": []}` only when trades exist but none are regular board (RG) with a determinable aggressor side. Update: Real-time Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
+  "summary": "Stock Footprint",
+  "description": "Get the footprint of one trading day: traded volume per minute per price, split by aggressor side (BUY = HAKA, SELL = HAKI; the side comes from `action`), regular board (RG) only. Response: - minutes: Minutes that have trades, in ascending order, each item contains: - time: Trade minute (HH:MM, WIB) - rows: Prices within that minute, in ascending price order, each item contains: - price: Price (Rupiah) - buy_lot: Total aggressor-buy lots - sell_lot: Total aggressor-sell lots - buy_value: Total aggressor-buy value (Rupiah) - sell_value: Total aggressor-sell value (Rupiah) A day with no trade data at all returns 503; `{\"minutes\": []}` only when trades exist but none are regular board (RG) with a determinable aggressor side. Update: Real-time Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -735,7 +735,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    }
   ]
  },
@@ -926,7 +926,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "range",
     "in": "query",
     "required": true,
-    "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+    "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan."
    }
   ]
  },
@@ -947,7 +947,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "range",
     "in": "query",
     "required": true,
-    "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+    "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan."
    }
   ]
  },
@@ -983,7 +983,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "range",
     "in": "query",
     "required": true,
-    "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir. Akun TRIAL dibatasi maksimal 12 bulan."
+    "description": "Jumlah bulan terakhir yang ditampilkan, mis. `6` untuk 6 bulan terakhir, maksimal 24 (2 tahun terakhir). Akun TRIAL dibatasi maksimal 12 bulan."
    }
   ]
  },
@@ -992,7 +992,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/summary/stock/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Broker Summary",
-  "description": "Get detailed trading broker activity analysis for a specific stock within a specific time period. Response: - code: Broker code (2 letters) - buy_freq: Total broker buy frequency over the period (numeric string) - buy_volume: Total buy volume in shares (numeric string) - buy_value: Total buy value in Rupiah (numeric string) - sell_freq: Total broker sell frequency over the period (numeric string) - sell_volume: Total sell volume in shares (numeric string) - sell_value: Total sell value in Rupiah (numeric string) - buy_avg: Average buy price in Rupiah (buy_value / buy_volume, decimal string; null when buy_volume is 0) - sell_avg: Average sell price in Rupiah (sell_value / sell_volume, decimal string; null when sell_volume is 0) - net_value: Net value in Rupiah (buy_value - sell_value; positive = net buy, numeric string) - net_volume: Net volume in shares (buy_volume - sell_volume, numeric string) - net_freq: Net frequency (buy_freq - sell_freq, numeric string) - name: Full broker name (the broker code if unknown) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get detailed trading broker activity analysis for a specific stock within a specific time period. Response: - code: Broker code (2 letters) - buy_freq: Total broker buy frequency over the period (numeric string) - buy_volume: Total buy volume in shares (numeric string) - buy_value: Total buy value in Rupiah (numeric string) - sell_freq: Total broker sell frequency over the period (numeric string) - sell_volume: Total sell volume in shares (numeric string) - sell_value: Total sell value in Rupiah (numeric string) - buy_avg: Average buy price in Rupiah (buy_value / buy_volume, decimal string; null when buy_volume is 0) - sell_avg: Average sell price in Rupiah (sell_value / sell_volume, decimal string; null when sell_volume is 0) - net_value: Net value in Rupiah (buy_value - sell_value; positive = net buy, numeric string) - net_volume: Net volume in shares (buy_volume - sell_volume, numeric string) - net_freq: Net frequency (buy_freq - sell_freq, numeric string) - name: Full broker name (the broker code if unknown) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1041,7 +1041,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/summary/broker/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Broker Broker Summary",
-  "description": "Get detailed trading activity analysis for a specific broker for all stocks within a specific time period. Response: - code: Stock code - buy_freq: Total broker buy frequency on this stock (numeric string) - buy_volume: Total buy volume in shares (numeric string) - buy_value: Total buy value in Rupiah (numeric string) - sell_freq: Total broker sell frequency on this stock (numeric string) - sell_volume: Total sell volume in shares (numeric string) - sell_value: Total sell value in Rupiah (numeric string) - buy_avg: Average buy price in Rupiah (buy_value / buy_volume, decimal string; null when buy_volume is 0) - sell_avg: Average sell price in Rupiah (sell_value / sell_volume, decimal string; null when sell_volume is 0) - net_value: Net value in Rupiah (buy_value - sell_value; positive = net buy, numeric string) - net_volume: Net volume in shares (buy_volume - sell_volume, numeric string) - net_freq: Net frequency (buy_freq - sell_freq, numeric string) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get detailed trading activity analysis for a specific broker for all stocks within a specific time period. Response: - code: Stock code - buy_freq: Total broker buy frequency on this stock (numeric string) - buy_volume: Total buy volume in shares (numeric string) - buy_value: Total buy value in Rupiah (numeric string) - sell_freq: Total broker sell frequency on this stock (numeric string) - sell_volume: Total sell volume in shares (numeric string) - sell_value: Total sell value in Rupiah (numeric string) - buy_avg: Average buy price in Rupiah (buy_value / buy_volume, decimal string; null when buy_volume is 0) - sell_avg: Average sell price in Rupiah (sell_value / sell_volume, decimal string; null when sell_volume is 0) - net_value: Net value in Rupiah (buy_value - sell_value; positive = net buy, numeric string) - net_volume: Net volume in shares (buy_volume - sell_volume, numeric string) - net_freq: Net frequency (buy_freq - sell_freq, numeric string) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1089,7 +1089,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/stalker/sector",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Sector Stalker",
+  "summary": "Sector Stalker",
   "description": "Get sectoral index or stock price movement data within a specific time range. Response: - index: List of price series, each item contains: - index: Index code (base = COMPOSITE: IDXENERGY, IDXBASIC, IDXINDUST, IDXNONCYC, IDXCYCLIC, IDXHEALTH, IDXFINANCE, IDXPROPERT, IDXTECHNO, IDXINFRA, IDXTRANS, COMPOSITE) or stock code (other base: first item is the base index, then its member stocks sorted by highest latest change) - data: Daily close-price series, each item contains: - date: Date (YYYY-MM-DD) - value: Close price normalized to base 100 on the first date (2 decimals) Stock Filter (only for base other than COMPOSITE): You can filter stocks based on stock data values on the last date in the range. Filter Examples: - filter_column=change&filter_operator=>&filter_value=5 → Stocks with change > 5% - filter_column=value&filter_operator=>=&filter_value=1000000000 → Stocks with value >= 1 Billion - filter_column=volume&filter_operator=>&filter_value=1000000 → Stocks with volume > 1 Million - filter_column=foreign&filter_operator=>&filter_value=0 → Stocks with net foreign buy > 0 Update: Every trading day after market close Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE] Notes: - When base = COMPOSITE: displays index prices data (default behavior) - When base is changed to another index (e.g., IDX30): displays stock prices data from stocks included in that index - Data normalized to base 100 to facilitate performance comparison",
   "params": [
    {
@@ -1183,7 +1183,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/sector/rotation",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Sector Rotation Chart",
+  "summary": "Sector Rotation Chart",
   "description": "Get sector rotation data for visualizing relative movement of sectoral indices or stocks. Response: - benchmark: Benchmark index code (the base parameter, default COMPOSITE; ISSI when base = SYARIAH) - lastDate: Date of the first item's last trail point (YYYY-MM-DD); equals the to parameter when data is empty - data: List of sector indices (base = COMPOSITE) or member stocks of base (other base, max limit, default 20), each item contains: - code: Sector index code or stock code - name: Sector name (e.g. Energy, Financials) or company name - trail: Latest movement points (max tail points, daily or weekly per interval), each item contains: - date: Point date (YYYY-MM-DD) - x: RS-Ratio, relative strength vs the benchmark normalized around 100 (range 60-140, 2 decimals) - y: RS-Momentum, rate of change of RS-Ratio normalized around 100 (range 60-140, 2 decimals) - quadrant: Quadrant of the last point: leading (x>=100, y>=100), weakening (x>=100, y<100), lagging (x<100, y<100), improving (x<100, y>=100) Stock Filter (only for base other than COMPOSITE): You can filter stocks based on stock data values on the last date in the range. Filter Examples: - filter_column=change&filter_operator=>&filter_value=5 → Stocks with change > 5% - filter_column=value&filter_operator=>=&filter_value=1000000000 → Stocks with value >= 1 Billion - filter_column=volume&filter_operator=>&filter_value=1000000 → Stocks with volume > 1 Million - filter_column=foreign&filter_operator=>&filter_value=0 → Sto…",
   "params": [
    {
@@ -1300,7 +1300,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/stalker/broker/{broker}/{stock}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Broker Stalker",
-  "description": "Track a specific broker's trading activity on a specific stock in daily calendar format. Response: - brokers: Tracked broker codes, sorted and comma-joined (e.g. AG,AK) - stock: Stock code - summary: Period summary, contains: - active: Number of days with non-zero net value - total: Accumulated net value over the whole period in Rupiah - avg: Average net value per active day in Rupiah (total / active; 0 when there are no active days) - peak: Day with the highest net buy, contains: - date: Date (YYYY-MM-DD); null when no day has a positive net value - value: Highest net value in Rupiah (0 when none) - calendar: Daily data (only days with broker transactions, ascending date), each item contains: - date: Date (YYYY-MM-DD) - value: Daily net value in Rupiah (positive = net buy) - buy_value: Buy value in Rupiah - sell_value: Sell value in Rupiah - volume: Net volume in shares - buy_volume: Buy volume in shares - sell_volume: Sell volume in shares - buy_dom: Buy dominance in percent (buy_value / (buy_value + sell_value) x 100, 1 decimal) - avg_buy: Average buy price in Rupiah (2 decimals; 0 when there is no buy) - avg_sell: Average sell price in Rupiah (2 decimals; 0 when there is no sell) - avg_net: Average net price in Rupiah (|net value| / |net volume|, 2 decimals; 0 when net volume is 0) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Track a specific broker's trading activity on a specific stock in daily calendar format. Response: - brokers: Tracked broker codes, sorted and comma-joined (e.g. AG,AK) - stock: Stock code - summary: Period summary, contains: - active: Number of days with non-zero net value - total: Accumulated net value over the whole period in Rupiah - avg: Average net value per active day in Rupiah (total / active; 0 when there are no active days) - peak: Day with the highest net buy, contains: - date: Date (YYYY-MM-DD); null when no day has a positive net value - value: Highest net value in Rupiah (0 when none) - calendar: Daily data (only days with broker transactions, ascending date), each item contains: - date: Date (YYYY-MM-DD) - value: Daily net value in Rupiah (positive = net buy) - buy_value: Buy value in Rupiah - sell_value: Sell value in Rupiah - volume: Net volume in shares - buy_volume: Buy volume in shares - sell_volume: Sell volume in shares - buy_dom: Buy dominance in percent (buy_value / (buy_value + sell_value) x 100, 1 decimal) - avg_buy: Average buy price in Rupiah (2 decimals; 0 when there is no buy) - avg_sell: Average sell price in Rupiah (2 decimals; 0 when there is no sell) - avg_net: Average net price in Rupiah (|net value| / |net volume|, 2 decimals; 0 when net volume is 0) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "broker",
@@ -1355,7 +1355,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/stalker/list/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Broker Stalker List",
-  "description": "Get list of all stocks traded by a specific broker within a specific time period. Response: - summary: Broker activity summary, contains: - stocks: Number of stocks traded by the broker - total_net: Total net value across all stocks in Rupiah - total_volume: Total net volume across all stocks in shares - top: Stock code with the highest net value (null when there is no data) - concentration: Share of the top stock's net value in total_net in percent (absolute value, 1 decimal) - buy_dom: Overall buy dominance in percent (total buy / (total buy + total sell) x 100, 1 decimal) - list: Stocks sorted by highest net value, each item contains: - code: Stock code - value: Net value in Rupiah (positive = net buy) - volume: Net volume in shares - transaction: Number of daily broker data rows for this stock (active days per broker) - buy_dom: Buy dominance in percent (1 decimal) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get list of all stocks traded by a specific broker within a specific time period. Response: - summary: Broker activity summary, contains: - stocks: Number of stocks traded by the broker - total_net: Total net value across all stocks in Rupiah - total_volume: Total net volume across all stocks in shares - top: Stock code with the highest net value (null when there is no data) - concentration: Share of the top stock's net value in total_net in percent (absolute value, 1 decimal) - buy_dom: Overall buy dominance in percent (total buy / (total buy + total sell) x 100, 1 decimal) - list: Stocks sorted by highest net value, each item contains: - code: Stock code - value: Net value in Rupiah (positive = net buy) - volume: Net volume in shares - transaction: Number of daily broker data rows for this stock (active days per broker) - buy_dom: Buy dominance in percent (1 decimal) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1404,7 +1404,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/summary-chart/stock/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Broker Summary Chart",
-  "description": "Get broker summary infographic data for a specific stock with attractive visualization for a specific period. Response: - label: Category: D Buy (domestic buy), D Sell (domestic sell), F Buy (foreign buy), F Sell (foreign sell) - value: Total for the chosen scope over the period (volume = shares, value = Rupiah, freq = frequency); 0 when there is no data - fill: Fixed chart color per category (rgb format, e.g. rgb(34 197 94)) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get broker summary infographic data for a specific stock with attractive visualization for a specific period. Response: - label: Category: D Buy (domestic buy), D Sell (domestic sell), F Buy (foreign buy), F Sell (foreign sell) - value: Total for the chosen scope over the period (volume = shares, value = Rupiah, freq = frequency); 0 when there is no data - fill: Fixed chart color per category (rgb format, e.g. rgb(34 197 94)) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1453,7 +1453,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/summary-chart/broker/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Broker Broker Summary Chart",
-  "description": "Get broker summary infographic data for a specific broker with attractive visualization for a specific period. Response: - label: Category: D Buy (domestic buy), D Sell (domestic sell), F Buy (foreign buy), F Sell (foreign sell) - value: Total for the chosen scope over the period for the selected broker(s) (volume = shares, value = Rupiah, freq = frequency); 0 when there is no data - fill: Fixed chart color per category (rgb format, e.g. rgb(34 197 94)) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get broker summary infographic data for a specific broker with attractive visualization for a specific period. Response: - label: Category: D Buy (domestic buy), D Sell (domestic sell), F Buy (foreign buy), F Sell (foreign sell) - value: Total for the chosen scope over the period for the selected broker(s) (volume = shares, value = Rupiah, freq = frequency); 0 when there is no data - fill: Fixed chart color per category (rgb format, e.g. rgb(34 197 94)) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1502,7 +1502,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/inventory-chart/stock/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Inventory Chart",
-  "description": "Get inventory chart data for a specific stock with broker activity visualization for a specific period. Response: - price: Daily stock prices over the period, each item contains: - code: Stock code - date: Date (YYYY-MM-DD) - open: Open price (Rupiah) - high: High price (Rupiah) - low: Low price (Rupiah) - close: Close price (Rupiah) - volume: Daily trading volume (shares) - broker: List of brokers (top per limit, default 20, max 50, by largest absolute net; or the brokers in the filter parameter), each item contains: - broker: Broker code (2 letters) - name: Full broker name - data: Cumulative inventory per price date, each item contains: - date: Date (YYYY-MM-DD), matching the dates in price - value: Broker's accumulated net (buy - sell) since the start of the period for the scope (val = Rupiah, vol = shares, freq = frequency); days without transactions carry the previous value, 0 before the first transaction Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get inventory chart data for a specific stock with broker activity visualization for a specific period. Response: - price: Daily stock prices over the period, each item contains: - code: Stock code - date: Date (YYYY-MM-DD) - open: Open price (Rupiah) - high: High price (Rupiah) - low: Low price (Rupiah) - close: Close price (Rupiah) - volume: Daily trading volume (shares) - broker: List of brokers (top per limit, default 20, max 50, by largest absolute net; or the brokers in the filter parameter), each item contains: - broker: Broker code (2 letters) - name: Full broker name - data: Cumulative inventory per price date, each item contains: - date: Date (YYYY-MM-DD), matching the dates in price - value: Broker's accumulated net (buy - sell) since the start of the period for the scope (val = Rupiah, vol = shares, freq = frequency); days without transactions carry the previous value, 0 before the first transaction Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1595,7 +1595,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/inventory-chart/broker/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Broker Inventory Chart",
-  "description": "Get inventory chart data for a specific broker with stock activity visualization for a specific period. Response: - code: Stock code (top per limit, default 20, max 50, by largest absolute net change; or the stocks in the filter parameter) - data: Broker's cumulative inventory on this stock per date, each item contains: - date: Date (YYYY-MM-DD); all stocks share the same date list - value: Broker's accumulated net (buy - sell) since the start of the period for the scope (val = Rupiah, vol = shares, freq = frequency); days without transactions carry the previous value, 0 before the first transaction Filter automatically uses the column from 'scope' parameter combined with 'investor'. Filter column format: net_{investor}_{scope} (example: net_d_val, net_f_vol, net_all_freq) Filter Examples: - scope=val, investor=d, filter_operator=>, filter_value=1000000 → Net distributor value > 1 million - scope=vol, investor=f, filter_operator=>=, filter_value=1000 → Foreign volume >= 1000 - scope=freq, investor=all, filter_operator=>, filter_value=100 → All frequency > 100 Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2016-01-01 [ENTERPRISE]",
+  "description": "Get inventory chart data for a specific broker with stock activity visualization for a specific period. Response: - code: Stock code (top per limit, default 20, max 50, by largest absolute net change; or the stocks in the filter parameter) - data: Broker's cumulative inventory on this stock per date, each item contains: - date: Date (YYYY-MM-DD); all stocks share the same date list - value: Broker's accumulated net (buy - sell) since the start of the period for the scope (val = Rupiah, vol = shares, freq = frequency); days without transactions carry the previous value, 0 before the first transaction Filter automatically uses the column from 'scope' parameter combined with 'investor'. Filter column format: net_{investor}_{scope} (example: net_d_val, net_f_vol, net_all_freq) Filter Examples: - scope=val, investor=d, filter_operator=>, filter_value=1000000 → Net distributor value > 1 million - scope=vol, investor=f, filter_operator=>=, filter_value=1000 → Foreign volume >= 1000 - scope=freq, investor=all, filter_operator=>, filter_value=100 → All frequency > 100 Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -1687,8 +1687,8 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/momentum-chart/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Momentum Chart",
-  "description": "Get momentum chart data for real-time transaction analysis with HAKA HAKI details for a specific period. Response: - time: Interval start time (HH:MM format), rounded down to `range` minutes, in ascending time order - value: Total transactions in that interval; in shares if `scope=volume`, Rupiah if `scope=value` - buy: Cumulative HAKA (buy at offer price) transactions from the start of the day up to this interval, same unit as `value` - sell: Cumulative HAKI (sell at bid price) transactions from the start of the day up to this interval, same unit as `value` Update: Real-time Limited to data for the last 2 years Initial Data: 2010-01-01 [ENTERPRISE]",
+  "summary": "Stock Momentum Chart",
+  "description": "Get momentum chart data for real-time transaction analysis with HAKA HAKI details for a specific period. Response: - time: Interval start time (HH:MM format), rounded down to `range` minutes, in ascending time order - value: Total transactions in that interval; in shares if `scope=volume`, Rupiah if `scope=value` - buy: Cumulative HAKA (buy at offer price) transactions from the start of the day up to this interval, same unit as `value` - sell: Cumulative HAKI (sell at bid price) transactions from the start of the day up to this interval, same unit as `value` Update: Real-time Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -1700,7 +1700,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    },
    {
     "name": "range",
@@ -1725,7 +1725,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/intraday-inventory-chart/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Intraday Inventory Chart",
-  "description": "Get intraday inventory chart data for transaction analysis with broker activity details for a specific period. Response: - price: Candlestick data per `range`-minute interval (intervals without trades are skipped), each item contains: - x: Interval start time (HH:MM format), counted from the first trade time - o: Opening price in the interval (Rupiah) - h: Highest price in the interval (Rupiah) - l: Lowest price in the interval (Rupiah) - c: Closing price in the interval (Rupiah) - v: Total transactions in the interval; in lots if `type=volume`, Rupiah if `type=value` - broker: List of up to `total` top net buyers followed by `total` top net sellers (restricted to `filter` if provided), each item contains: - code: 2-character broker code - name: Broker name - data: Broker's cumulative inventory per interval, each item contains: - x: Interval start time (HH:MM format), same as `price.x` - y: Cumulative net buy minus sell up to this interval; lots if `type=volume`, Rupiah if `type=value` (negative = distribution) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: Past 2 months [ENTERPRISE]",
+  "description": "Get intraday inventory chart data for transaction analysis with broker activity details for a specific period. Response: - price: Candlestick data per `range`-minute interval (intervals without trades are skipped), each item contains: - x: Interval start time (HH:MM format), counted from the first trade time - o: Opening price in the interval (Rupiah) - h: Highest price in the interval (Rupiah) - l: Lowest price in the interval (Rupiah) - c: Closing price in the interval (Rupiah) - v: Total transactions in the interval; in lots if `type=volume`, Rupiah if `type=value` - broker: List of up to `total` top net buyers followed by `total` top net sellers (restricted to `filter` if provided), each item contains: - code: 2-character broker code - name: Broker name - data: Broker's cumulative inventory per interval, each item contains: - x: Interval start time (HH:MM format), same as `price.x` - y: Cumulative net buy minus sell up to this interval; lots if `type=volume`, Rupiah if `type=value` (negative = distribution) Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -1737,7 +1737,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    },
    {
     "name": "range",
@@ -1807,7 +1807,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/sankey-chart/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Distribution Chart",
-  "description": "Get sankey chart data for crossing transaction visualization with broker flow details for a specific period. Response: - nodes: List of broker nodes in the diagram, each item contains: - name: Broker code padded with spaces; buyers formatted \" XX \" and sellers \" XX \" (two trailing spaces) so the same broker as buyer and seller are separate nodes - links: Up to 20 largest buyer-to-seller flows, sorted by value descending, each item contains: - source: Buyer broker node (matches `nodes.name`) - target: Seller broker node (matches `nodes.name`) - value: Total transactions between the two brokers; in shares if `type=volume`, Rupiah if `type=value` Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 2 years Initial Data: Past 2 months [ENTERPRISE]",
+  "description": "Get sankey chart data for crossing transaction visualization with broker flow details for a specific period. Response: - nodes: List of broker nodes in the diagram, each item contains: - name: Broker code padded with spaces; buyers formatted \" XX \" and sellers \" XX \" (two trailing spaces) so the same broker as buyer and seller are separate nodes - links: Up to 20 largest buyer-to-seller flows, sorted by value descending, each item contains: - source: Buyer broker node (matches `nodes.name`) - target: Seller broker node (matches `nodes.name`) - value: Total transactions between the two brokers; in shares if `type=volume`, Rupiah if `type=value` Update: End of Day (EOD) every day at 18:00 WIB Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -1819,7 +1819,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    },
    {
     "name": "type",
@@ -1870,8 +1870,8 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/price-table/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Price Table",
-  "description": "Get daily stock trading price transaction table with volume and frequency details for a specific period. Response: - price: Transaction price level (Rupiah), in ascending price order - buy_volume: Total HAKA (buy at offer price) transaction volume at that price (shares) - sell_volume: Total HAKI (sell at bid price) transaction volume at that price (shares) - buy_freq: Number of HAKA trades at that price (times) - sell_freq: Number of HAKI trades at that price (times) Update: Real-time Limited to data for the last 2 years Initial Data: Past 2 months [ENTERPRISE]",
+  "summary": "Stock Price Table",
+  "description": "Get daily stock trading price transaction table with volume and frequency details for a specific period. Response: - price: Transaction price level (Rupiah), in ascending price order - buy_volume: Total HAKA (buy at offer price) transaction volume at that price (shares) - sell_volume: Total HAKI (sell at bid price) transaction volume at that price (shares) - buy_freq: Number of HAKA trades at that price (times) - sell_freq: Number of HAKI trades at that price (times) Update: Real-time Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -1883,7 +1883,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    }
   ]
  },
@@ -1891,8 +1891,8 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/analysis/time-table/{code}",
   "tag": "Indonesia Stock Data API",
-  "summary": "[REALTIME] Stock Time Table",
-  "description": "Get daily stock trading time transaction table with HAKA/HAKI volume (lots) and percentage details per time interval for a specific period. Response: - time: Interval start time (HH:MM format), rounded down to `range` minutes - buy_lot: Total HAKA (buy at offer price) transaction volume in the interval (lots) - sell_lot: Total HAKI (sell at bid price) transaction volume in the interval (lots) - buy_percentage: `buy_lot` share of total `buy_lot` + `sell_lot` (percent %, 0 if no trades) - sell_percentage: `sell_lot` share of total `buy_lot` + `sell_lot` (percent %, 0 if no trades) Update: Real-time Limited to data for the last 2 years Initial Data: Past 2 months [ENTERPRISE]",
+  "summary": "Stock Time Table",
+  "description": "Get daily stock trading time transaction table with HAKA/HAKI volume (lots) and percentage details per time interval for a specific period. Response: - time: Interval start time (HH:MM format), rounded down to `range` minutes - buy_lot: Total HAKA (buy at offer price) transaction volume in the interval (lots) - sell_lot: Total HAKI (sell at bid price) transaction volume in the interval (lots) - buy_percentage: `buy_lot` share of total `buy_lot` + `sell_lot` (percent %, 0 if no trades) - sell_percentage: `sell_lot` share of total `buy_lot` + `sell_lot` (percent %, 0 if no trades) Update: Real-time Limited to data for the last 3 months",
   "params": [
    {
     "name": "code",
@@ -1904,7 +1904,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "date",
     "in": "query",
     "required": true,
-    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong."
+    "description": "Tanggal data (`YYYY-MM-DD`). Gunakan hari bursa; tanggal libur bursa dapat menghasilkan data kosong. Maksimal 3 bulan terakhir; tanggal lebih lama ditolak (422)."
    },
    {
     "name": "range",
@@ -1946,7 +1946,7 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "range",
     "in": "query",
     "required": true,
-    "description": "Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `3` untuk 3 tahun terakhir. Nilai efektif maksimal 20."
+    "description": "Jumlah tahun data historis untuk menghitung pola musiman harga bulanan, mis. `2` untuk 2 tahun terakhir. Nilai efektif maksimal 2 (nilai lebih besar dibatasi ke 2)."
    }
   ]
  },
@@ -2183,7 +2183,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/financial-statement/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Financial Statement",
-  "description": "Get company financial statement data based on report type and specific period. Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end. Response: - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains: - label: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - rows: Hierarchical list of statement accounts (BS/IS/CF per `statement`), ordered by `display_order`; accounts whose values are all 0 are omitted; null if no account has a value, each item contains: - id: Account ID (32-character string), used as the `account` parameter in financial-statement-chart - parent_id: Parent account ID; null for top-level accounts - name: Financial statement account name - is_abstract: true if the account is a heading/grouping, false if it is a value account - level: Account depth level in the hierarchy - display_order: Account display order - values: Account value per period, same order as `columns`, each item contains: - col: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - amount: Account value for that period including rolled-up sub-accounts (Rupiah…",
+  "description": "Get company financial statement data based on report type and specific period. Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end. Response: - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains: - label: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - rows: Hierarchical list of statement accounts (BS/IS/CF per `statement`), ordered by `display_order`; accounts whose values are all 0 are omitted; null if no account has a value, each item contains: - id: Account ID (32-character string), used as the `account` parameter in financial-statement-chart - parent_id: Parent account ID; null for top-level accounts - name: Financial statement account name - is_abstract: true if the account is a heading/grouping, false if it is a value account - level: Account depth level in the hierarchy - display_order: Account display order - values: Account value per period, same order as `columns`, each item contains: - col: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - amount: Account value for that period including roll…",
   "params": [
    {
     "name": "code",
@@ -2206,21 +2206,20 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "type",
     "in": "query",
     "required": true,
-    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
     "enum": [
      "FY",
      "Q",
      "Q1",
      "Q2",
-     "Q3",
-     "Q4"
+     "Q3"
     ]
    },
    {
     "name": "limit",
     "in": "query",
     "required": false,
-    "description": "Jumlah periode laporan terakhir yang ditampilkan."
+    "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
    }
   ]
  },
@@ -2229,7 +2228,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/financial-statement-chart/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Financial Statement Chart",
-  "description": "Get chart data for financial statement visualization for a specific period. Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end. Response: - account_id: Charted account ID (matches the `account` parameter); null if the account is not found - name: Financial statement account name; null if the account is not found - points: Data points per period from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains: - date: Report period end date (YYYY-MM-DD format) - label: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - amount: Account value for that period including rolled-up sub-accounts (Rupiah; 0 if no data) Update: Real-time according to each company's report Limited to data for the last 2 years Initial Data: 2020-01-01 [ENTERPRISE]",
+  "description": "Get chart data for financial statement visualization for a specific period. Income statement (IS) and cash flow (CF) periods are cumulative from the start of the fiscal year (year to date), as officially filed with IDX: Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months; values are not netted against the previous period. Balance sheet (BS) values are balances at period end. Response: - account_id: Charted account ID (matches the `account` parameter); null if the account is not found - name: Financial statement account name; null if the account is not found - points: Data points per period from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains: - date: Report period end date (YYYY-MM-DD format) - label: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - amount: Account value for that period including rolled-up sub-accounts (Rupiah; 0 if no data) Update: Real-time according to each company's report Limited to data for the last 2 years Initial Data: 2020-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -2252,21 +2251,20 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "type",
     "in": "query",
     "required": true,
-    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
     "enum": [
      "FY",
      "Q",
      "Q1",
      "Q2",
-     "Q3",
-     "Q4"
+     "Q3"
     ]
    },
    {
     "name": "limit",
     "in": "query",
     "required": false,
-    "description": "Jumlah periode laporan terakhir yang ditampilkan."
+    "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
    },
    {
     "name": "account",
@@ -2281,7 +2279,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/keystat/{code}",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Key Statistics",
-  "description": "Get key statistics and important financial metrics of a company for a specific period. The source is the issuer's official IDX financial report, which is cumulative from the start of the fiscal year (year to date): Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months. Statistics ending in (Quarter) use a single quarter: income statement and cash flow items = the cumulative report less the previous quarter's cumulative report, balance sheet items = period-end balances. (TTM) = trailing 12 months, (Annualised) = year to date annualised. Response: - columns: List of report periods from the latest, up to `limit` periods (default 8); null if there are no reports, each item contains: - label: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - rows: List of key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null if no statistic has a value, each item contains: - id: Unique statistic ID - name: Key statistic name, used as the `name` parameter in keystat-chart - values: Statistic value per period, same order as `columns`, each item contains: - col: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - amount: Statistic value for that period (unit depends on the statistic; 0 if no data) Update: Real-time according to each company's report Limited to data for the last 2 years Initial Data: 2020-01-01 [ENTERPRISE]",
+  "description": "Get key statistics and important financial metrics of a company for a specific period. The source is the issuer's official IDX financial report, which is cumulative from the start of the fiscal year (year to date): Q1 = 3 months, Q2 = 6 months, Q3 = 9 months, FY = 12 months. Statistics ending in (Quarter) use a single quarter: income statement and cash flow items = the cumulative report less the previous quarter's cumulative report, balance sheet items = period-end balances. (TTM) = trailing 12 months, (Annualised) = year to date annualised. Response: - columns: List of report periods from the latest, up to `limit` periods (default 8 for `type=Q`, 2 otherwise); null if there are no reports, each item contains: - label: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - rows: List of key statistics ordered by name (A-Z); statistics whose values are all 0 are omitted; null if no statistic has a value, each item contains: - id: Unique statistic ID - name: Key statistic name, used as the `name` parameter in keystat-chart - values: Statistic value per period, same order as `columns`, each item contains: - col: Period label, e.g. \"Q2 2025\" or \"FY 2024\" - year: Fiscal year - period: Period code (FY, Q1, Q2, Q3, Q4) - amount: Statistic value for that period (unit depends on the statistic; 0 if no data) Update: Real-time according to each company's report Limited to data for the last 2 years Initial Data: 2020-01-01 [ENTERPRISE]",
   "params": [
    {
     "name": "code",
@@ -2293,21 +2291,20 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "type",
     "in": "query",
     "required": true,
-    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
     "enum": [
      "FY",
      "Q",
      "Q1",
      "Q2",
-     "Q3",
-     "Q4"
+     "Q3"
     ]
    },
    {
     "name": "limit",
     "in": "query",
     "required": false,
-    "description": "Jumlah periode terakhir yang ditampilkan."
+    "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
    }
   ]
  },
@@ -2328,21 +2325,20 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "type",
     "in": "query",
     "required": true,
-    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
     "enum": [
      "FY",
      "Q",
      "Q1",
      "Q2",
-     "Q3",
-     "Q4"
+     "Q3"
     ]
    },
    {
     "name": "limit",
     "in": "query",
     "required": false,
-    "description": "Jumlah periode terakhir yang ditampilkan (default 8). Maksimal 8 untuk periode kuartalan (`Q`, `Q1`-`Q4`) dan 3 untuk `type=FY`; karena default 8 melebihi batas FY, `limit` (1-3) wajib diisi saat `ty…"
+    "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
    },
    {
     "name": "name",
@@ -2369,21 +2365,20 @@ export const ENDPOINTS: Endpoint[] = [
     "name": "type",
     "in": "query",
     "required": true,
-    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q4` = kuartal tertentu.",
+    "description": "Periode laporan: `FY` = tahunan, `Q` = seluruh kuartal, `Q1`–`Q3` = kuartal tertentu.",
     "enum": [
      "FY",
      "Q",
      "Q1",
      "Q2",
-     "Q3",
-     "Q4"
+     "Q3"
     ]
    },
    {
     "name": "limit",
     "in": "query",
     "required": false,
-    "description": "Jumlah periode terakhir yang ditampilkan."
+    "description": "Jumlah periode laporan terakhir yang ditampilkan, maksimal 2 tahun terakhir: `type=Q` maks 8 (default 8), `FY` dan `Q1`–`Q3` maks 2 (default 2)."
    }
   ]
  },
@@ -2392,7 +2387,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/calendar",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Corporate Action Calendar",
-  "description": "Get the corporate action schedule of IDX issuers, newest first, with optional filters. Response: - totalPage: Total pages for the current filter (0 when there is no data) - page: Current page - nextPage: Next page number, null on the last page - data: Corporate actions, each item contains: - code: Stock or instrument code (e.g. BBCA, INET-W) - type: Corporate action type (IPO, PUBLIC_EXPOSE, RUPS_SCHEDULE, RUPS_RESULT, DIVIDEND, RIGHT, WARRANT, BONUS, SPLIT, REVERSE, CONVERTION) - payload: Type-specific details as published by the exchange (keys vary per type, e.g. ExDate, DistDate, TradingPeriodStart; values are strings)",
+  "description": "Get the corporate action schedule of IDX issuers, newest first, with optional filters. Response: - totalPage: Total pages for the current filter (0 when there is no data) - page: Current page - nextPage: Next page number, null on the last page - data: Corporate actions, each item contains: - code: Stock or instrument code (e.g. BBCA, INET-W) - type: Corporate action type (IPO, PUBLIC_EXPOSE, RUPS_SCHEDULE, RUPS_RESULT, DIVIDEND, RIGHT, WARRANT, BONUS, SPLIT, REVERSE, CONVERTION) - payload: Type-specific details as published by the exchange (keys vary per type, e.g. ExDate, DistDate, TradingPeriodStart; values are strings) Limited to data for the last 2 years",
   "params": [
    {
     "name": "code",
@@ -2437,7 +2432,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/batch/order-book/{code}",
   "tag": "Batch",
-  "summary": "[REALTIME] Batch Stock Order Book",
+  "summary": "Batch Stock Order Book",
   "description": "Get order book data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan). Data Retrieval Modes: - Realtime: Without date/time parameters - uses realtime data; falls back to the latest data when it is not available yet - Historical: With date and time parameters - retrieves the order book snapshot nearest to that time on that date (WIB); bid and offer are empty when that date has no data Response (array, one item per code): - code: Stock code (with the market suffix when market is not RG, e.g. BBCANG) - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise when it was recorded. null when there is no data - bid: List of buy queue levels, ordered from level 1 (best price); each item's keys use the level number n: - bid<n>price: Bid price at level n (Rupiah) - bid<n>lot: Number of lots at level n - bid<n>freq: Number of orders at level n - offer: List of sell queue levels, ordered from level 1 (best price); each item's keys use the level number n: - offer<n>price: Offer price at level n (Rupiah) - offer<n>lot: Number of lots at level n - offer<n>freq: Number of orders at level n Historical Parameters: - date: Date in YYYY-MM-DD format (optional, data available from 2026-03-25) - time: WIB time in HH:MM or HH:MM:SS format (optional); nearest snapshot on that date - Note: fill date and time together for historical data; when only one is filled, the latest data is used Access & Limits: - API Key only, on …",
   "params": [
    {
@@ -2475,7 +2470,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/batch/intraday-data/{code}",
   "tag": "Batch",
-  "summary": "[REALTIME] Batch Stock Intraday Data",
+  "summary": "Batch Stock Intraday Data",
   "description": "Get compact intraday price data for multiple stocks at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan). Data Retrieval Modes: - Realtime: Without the date parameter - uses realtime data (fields that are not available are omitted); falls back to the latest daily data when it is not available yet - Historical: With the date parameter - retrieves daily data on that date - Note: in daily data, avg, prev, bid_*, offer_*, iep and iev are null Response (array, one item per code): - code: Stock code (with the market suffix when market is not RG) - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data - open: Opening price (Rupiah) - high: Highest price (Rupiah) - low: Lowest price (Rupiah) - close: Last/closing price (Rupiah) - avg: Average price (Rupiah) - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Previous trading day's closing price (Rupiah) - bid_price: Best bid price (Rupiah) - bid_lot: Queued volume at the best bid - bid_freq: Number of orders at the best bid - offer_price: Best offer price (Rupiah) - offer_lot: Queued volume at the best offer - offer_freq: Number of orders at the best offer - iep: Indicative Equilibrium Price during pre-opening/pre-closing (Rupiah) - iev: Indicative Equilibrium Volume during pre-opening/pre-closing Access & Limits: - API Key only, on the MAX or ELITE plans…",
   "params": [
    {
@@ -2507,7 +2502,7 @@ export const ENDPOINTS: Endpoint[] = [
   "method": "GET",
   "path": "/batch/intraday-index/{code}",
   "tag": "Batch",
-  "summary": "[REALTIME] Batch Index Intraday Data",
+  "summary": "Batch Index Intraday Data",
   "description": "Get compact intraday data for multiple indexes at once in a single request (up to 20 codes on the MAX plan, 50 on the ELITE plan). Data Retrieval Modes: - Realtime: When realtime data is available - uses realtime data (fields that are not available are omitted) - Latest: When realtime data is not available yet - uses the latest trading day's daily data; prev is null, positive/negative/neutral/suspend are 0 and market_value equals value Response (array, one item per code): - code: Index code - date: Time of the data (WIB). For realtime data, when it was retrieved; otherwise 16:15 (market close) of that trading day. null when there is no data - open: Index opening value - high: Index highest value - low: Index lowest value - close: Index last/closing value - volume: Trading volume (shares) - freq: Trade frequency (count) - value: Trading value (Rupiah) - prev: Index closing value on the previous trading day - positive: Number of advancing stocks - negative: Number of declining stocks - neutral: Number of unchanged stocks - suspend: Number of untraded/suspended stocks - market_cap: Market capitalization (Rupiah) - market_value: Market value (Rupiah) Access & Limits: - API Key only, on the MAX or ELITE plans - Codes per request: up to 20 on the MAX plan, 50 on the ELITE plan Notes: - A code without data contains only code, date (null) and close (null) Update: Real-time",
   "params": [
    {
@@ -3492,7 +3487,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/news",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock News",
-  "description": "Get the stock news listing (NEWS-category posts). Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: News list (newest first), each item contains: - title: News title (from the \"h4\" tag) - date: Publication time in WIB, format YYYY-MM-DDTHH:MM:SS - content: News body as plain text (HTML-converted, paragraphs separated by a blank line) Update: Follows the latest news posts",
+  "description": "Get the stock news listing (NEWS-category posts). Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: News list (newest first), each item contains: - title: News title (from the \"h4\" tag) - date: Publication time in WIB, format YYYY-MM-DDTHH:MM:SS - content: News body as plain text (HTML-converted, paragraphs separated by a blank line) Update: Follows the latest news posts Limited to data for the last 2 years",
   "params": [
    {
     "name": "page",
@@ -3511,6 +3506,18 @@ export const ENDPOINTS: Endpoint[] = [
     "in": "query",
     "required": false,
     "description": "Filter kode saham, mis. `BBCA` (opsional)."
+   },
+   {
+    "name": "from",
+    "in": "query",
+    "required": false,
+    "description": "Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`."
+   },
+   {
+    "name": "to",
+    "in": "query",
+    "required": false,
+    "description": "Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir."
    }
   ]
  },
@@ -3519,7 +3526,7 @@ export const ENDPOINTS: Endpoint[] = [
   "path": "/analysis/disclosure",
   "tag": "Indonesia Stock Data API",
   "summary": "Stock Disclosure Information",
-  "description": "Get the IDX disclosure listing. Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: IDX disclosure list (newest first), each item contains: - id: Report id - title: Report title - code: Issuer stock code - date: Publication time in WIB, format YYYY-MM-DDTHH:MM:SS - type: Report type (e.g. public_expose) - description: Report description, null when absent - summary: Report summary points - list: Attachment file list, each item contains: - url: Attachment file URL on IDX - name: Attachment file name Update: Follows the latest report posts",
+  "description": "Get the IDX disclosure listing. Response: - totalPage: Total pages based on limit - page: Current page - nextPage: Next page number, null on the last page - data: IDX disclosure list (newest first), each item contains: - id: Report id - title: Report title - code: Issuer stock code - date: Publication time in WIB, format YYYY-MM-DDTHH:MM:SS - type: Report type (e.g. public_expose) - description: Report description, null when absent - summary: Report summary points - list: Attachment file list, each item contains: - url: Attachment file URL on IDX - name: Attachment file name Update: Follows the latest report posts Limited to data for the last 2 years",
   "params": [
    {
     "name": "page",
@@ -3576,6 +3583,18 @@ export const ENDPOINTS: Endpoint[] = [
      "material_info",
      "other"
     ]
+   },
+   {
+    "name": "from",
+    "in": "query",
+    "required": false,
+    "description": "Tanggal awal (`YYYY-MM-DD`, WIB), inklusif. Opsional; maksimal 2 tahun ke belakang, default 2 tahun terakhir. Harus lebih kecil atau sama dengan `to`."
+   },
+   {
+    "name": "to",
+    "in": "query",
+    "required": false,
+    "description": "Tanggal akhir (`YYYY-MM-DD`, WIB), inklusif. Opsional; default tanpa batas akhir."
    }
   ]
  }
